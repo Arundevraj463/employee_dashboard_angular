@@ -1,0 +1,55 @@
+<div class="sidebar" [class.collapsed]="isCollapsed">
+  <div class="sidebar-header">
+    <div class="logo">
+      <img src="assets/images/company_logo.png" alt="Company Logo" class="logo-img">
+    </div>
+    <!-- <button mat-icon-button (click)="toggleSidebar()">
+      <mat-icon>{{ isCollapsed ? 'menu' : 'menu_open' }}</mat-icon>
+    </button> -->
+  </div>
+
+  <nav class="sidebar-nav">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <img src="assets/images/dashboard.png" alt="Dashboard" class="nav-img">
+      <span>Dashboard</span>
+    </a>
+    <a routerLink="/projects" routerLinkActive="active" class="nav-item">
+      <img src="assets/images/project.png" alt="Project" class="nav-img">
+      <span>Projects</span>
+    </a>
+    <a routerLink="/calendar" routerLinkActive="active" class="nav-item">
+      <img src="assets/images/calendar.png" alt="Calendar" class="nav-img">
+      <span>Calendar</span>
+    </a>
+    <a routerLink="/vacations" routerLinkActive="active" class="nav-item">
+      <img src="assets/images/vacation.png" alt="Vacation" class="nav-img">
+      <span>Vacations</span>
+    </a>
+    <a routerLink="/employees" routerLinkActive="active" class="nav-item">
+      <img src="assets/images/employees.png" alt="Employees" class="nav-img">
+      <span>Employees</span>
+    </a>
+    <a routerLink="/messenger" routerLinkActive="active" class="nav-item">
+      <img src="assets/images/messenger.png" alt="Messenger" class="nav-img">
+      <span>Messenger</span>
+    </a>
+    <a routerLink="/info-portal" routerLinkActive="active" class="nav-item">
+      <img src="assets/images/infoportal.png" alt="Info Portal" class="nav-img">
+      <span>Info Portal</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="support-section">
+      <button mat-raised-button color="primary">
+        <img src="assets/images/support.png" alt="Support">
+      </button>
+    </div>
+    <div class="logout-section">
+      <button mat-icon-button>
+        <img src="assets/images/logout.png" alt="Logout" class="nav-img">
+      </button>
+      <span>Logout</span>
+    </div>
+  </div>
+</div>

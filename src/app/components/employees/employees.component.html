@@ -1,0 +1,39 @@
+<div class="employees-container">
+  <div class="employees-header">
+    <h2>Employees (28)</h2>
+    <div class="header-actions">
+      <div class="view-toggle">
+        <button [class.active]="activeView === 'list'" (click)="setView('list')">List</button>
+        <button [class.active]="activeView === 'activity'" (click)="setView('activity')">Activity</button>
+      </div>
+      <button class="filter-btn" mat-icon-button>
+        <mat-icon>filter_list</mat-icon>
+      </button>
+      <button class="add-employee-btn" mat-raised-button color="primary">
+        <mat-icon>add</mat-icon>
+        Add Employee
+      </button>
+    </div>
+  </div>
+
+  <div class="search-section">
+    <!-- <app-search (searchChange)="onSearch($event)"></app-search> -->
+  </div>
+
+  <div class="employees-grid" *ngIf="activeView === 'activity'">
+    <app-employee-card 
+      *ngFor="let employee of filteredEmployees" 
+      [employee]="employee">
+    </app-employee-card>
+  </div>
+
+  <div class="employees-list" *ngIf="activeView === 'list'">
+    <!-- List view implementation -->
+  </div>
+
+  <app-pagination 
+    [currentPage]="currentPage" 
+    [totalItems]="totalEmployees"
+    (pageChange)="onPageChange($event)">
+  </app-pagination>
+</div>

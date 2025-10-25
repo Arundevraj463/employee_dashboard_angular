@@ -1,0 +1,43 @@
+<header class="main-header">
+  <div class="header-left">
+    <button mat-icon-button class="menu-toggle" (click)="toggleSidebar()">
+      <mat-icon>menu</mat-icon>
+    </button>
+  </div>
+  
+  <div class="header-right">
+    <!-- Notifications Button -->
+    <button mat-icon-button class="notification-btn" (click)="onNotificationClick()">
+      <img src="assets/images/notifications.png" alt="Notifications" class="header-img">
+      <span class="notification-badge" *ngIf="currentUser.notifications > 0">
+        {{ currentUser.notifications }}
+      </span>
+    </button>
+
+    <!-- User Profile Dropdown -->
+    <div class="user-profile" (click)="onProfileClick()" [matMenuTriggerFor]="profileMenu">
+      <img src="assets/images/current-user.png" alt="User" class="profile-avatar">
+      <div class="user-info">
+        <span class="user-name">{{ currentUser.name }}</span>
+        <mat-icon class="dropdown-icon">expand_more</mat-icon>
+      </div>
+    </div>
+
+    <!-- User Profile Menu -->
+    <mat-menu #profileMenu="matMenu">
+      <button mat-menu-item>
+        <mat-icon>account_circle</mat-icon>
+        <span>My Profile</span>
+      </button>
+      <button mat-menu-item>
+        <mat-icon>settings</mat-icon>
+        <span>Settings</span>
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="onLogout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </div>
+</header>

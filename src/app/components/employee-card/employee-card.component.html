@@ -1,0 +1,27 @@
+<div class="employee-card">
+  <div class="employee-avatar">
+    <img [src]="employee.avatar" [alt]="employee.name" />
+    <div class="status-indicator" [class]="employee.status"></div>
+  </div>
+
+  <div class="employee-info">
+    <h3>{{employee.name}}</h3>
+    <p class="position">{{employee.position}}</p>
+    <span class="department">{{employee.department}}</span>
+  </div>
+
+  <div class="employee-stats">
+    <div class="stat-item">
+      <span class="stat-number">{{employee.stats.working}}</span>
+      <span class="stat-label">Working Days</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">{{employee.stats.tasks}}</span>
+      <span class="stat-label">Tasks In Progress</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">{{employee.stats.completed}}</span>
+      <span class="stat-label">Tasks In Review</span>
+    </div>
+  </div>
+</div>

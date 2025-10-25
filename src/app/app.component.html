@@ -1,0 +1,23 @@
+<div class="app-container" [class.sidebar-open]="isSidebarOpen">
+  <app-sidebar 
+    (sidebarToggle)="onSidebarToggle($event)">
+  </app-sidebar>
+  
+  <div class="main-content">
+    <app-header 
+      (sidebarToggle)="onSidebarToggle(!isSidebarOpen)">
+    </app-header>
+    
+    <main class="content-area">
+      <div class="content-wrapper">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+  
+  <!-- Mobile overlay -->
+  <div class="mobile-overlay" 
+       *ngIf="isSidebarOpen" 
+       (click)="onSidebarToggle(false)">
+  </div>
+</div>

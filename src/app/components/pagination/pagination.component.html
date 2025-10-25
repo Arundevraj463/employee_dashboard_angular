@@ -1,0 +1,17 @@
+<div class="pagination-container">
+    <div class="pagination-info">
+    {{ getDisplayInfo() }}
+    </div>
+    <div class="pagination-controls">
+    <button mat-icon-button 
+            [disabled]="currentPage <= 1"
+            (click)="previousPage()">
+        <mat-icon>chevron_left</mat-icon>
+    </button>
+    <button mat-icon-button
+            [disabled]="currentPage >= totalPages"
+            (click)="nextPage()">
+        <mat-icon>chevron_right</mat-icon>
+    </button>
+    </div>
+</div>
